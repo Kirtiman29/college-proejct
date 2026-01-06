@@ -10,3 +10,29 @@ torch
 sentencepiece
 
 regex
+
+
+
+# PDF Processing
+pymupdf==1.23.8
+
+# NLP and Translation
+deep-translator==1.11.4
+
+# Web Interface
+streamlit==1.31.0
+
+# Optional: For advanced ML (Hugging Face)
+# transformers
+# torch
+# sentencepiece
+
+
+
+Flask==3.0.0
+flask-cors==4.0.0
+Werkzeug==3.0.1
+PyPDF2==3.0.1
+reportlab==4.0.7
+googletrans==4.0.0rc1
+python-dotenv==1.0.0

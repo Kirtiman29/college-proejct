@@ -1,907 +1,661 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Translator</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .container {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 24px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 900px;
-            width: 100%;
-            padding: 40px;
-            animation: fadeIn 0.5s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 10px;
-        }
-
-        .header p {
-            color: #6b7280;
-            font-size: 1rem;
-        }
-
-        .translation-area {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        @media (max-width: 768px) {
-            .translation-area {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .input-section, .output-section {
-            background: #f9fafb;
-            border-radius: 16px;
-            padding: 20px;
-            position: relative;
-        }
-
-        .section-label {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .language-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            animation: slideIn 0.3s ease-out;
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateX(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        textarea {
-            width: 100%;
-            min-height: 200px;
-            padding: 16px;
-            border: 2px solid #e5e7eb;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-family: inherit;
-            resize: vertical;
-            transition: all 0.3s ease;
-            background: white;
-        }
-
-        textarea:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-
-        .output-text {
-            min-height: 200px;
-            padding: 16px;
-            background: white;
-            border: 2px solid #e5e7eb;
-            border-radius: 12px;
-            font-size: 1rem;
-            line-height: 1.6;
-            color: #1f2937;
-            overflow-wrap: break-word;
-        }
-
-        .output-text.empty {
-            color: #9ca3af;
-            font-style: italic;
-        }
-
-        .model-selector {
-            margin-bottom: 30px;
-        }
-
-        .model-selector label {
-            display: block;
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 8px;
-        }
-
-        select {
-            width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #e5e7eb;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-family: inherit;
-            background: white;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        select:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-        }
-
-        button {
-            padding: 14px 32px;
-            border: none;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
-        }
-
-        .btn-primary:active {
-            transform: translateY(0);
-        }
-
-        .btn-secondary {
-            background: #f3f4f6;
-            color: #374151;
-        }
-
-        .btn-secondary:hover {
-            background: #e5e7eb;
-        }
-
-        button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none !important;
-        }
-
-        .loading {
-            display: none;
-            text-align: center;
-            margin: 20px 0;
-            color: #667eea;
-            font-weight: 500;
-        }
-
-        .loading.active {
-            display: block;
-        }
-
-        .spinner {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(102, 126, 234, 0.3);
-            border-top-color: #667eea;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .copy-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            padding: 8px 12px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 0.875rem;
-            cursor: pointer;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .output-section:hover .copy-btn {
-            opacity: 1;
-        }
-
-        .copy-btn:hover {
-            background: #5568d3;
-        }
-
-        .char-count {
-            font-size: 0.75rem;
-            color: #9ca3af;
-            text-align: right;
-            margin-top: 8px;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>🌐 Modern Translator</h1>
-            <p>Translate text between languages instantly</p>
-        </div>
-
-        <form method="POST" id="translationForm">
-            <div class="model-selector">
-                <label for="model_name">Translation Model</label>
-                <select name="model_name" id="model_name">
-                    <option value="Helsinki-NLP/opus-mt-en-hi" {% if request.form.get('model_name') == 'Helsinki-NLP/opus-mt-en-hi' %}selected{% endif %}>English → Hindi</option>
-                    <option value="Helsinki-NLP/opus-mt-en-es" {% if request.form.get('model_name') == 'Helsinki-NLP/opus-mt-en-es' %}selected{% endif %}>English → Spanish</option>
-                    <option value="Helsinki-NLP/opus-mt-en-fr" {% if request.form.get('model_name') == 'Helsinki-NLP/opus-mt-en-fr' %}selected{% endif %}>English → French</option>
-                    <option value="Helsinki-NLP/opus-mt-en-de" {% if request.form.get('model_name') == 'Helsinki-NLP/opus-mt-en-de' %}selected{% endif %}>English → German</option>
-                    <option value="Helsinki-NLP/opus-mt-en-zh" {% if request.form.get('model_name') == 'Helsinki-NLP/opus-mt-en-zh' %}selected{% endif %}>English → Chinese</option>
-                </select>
-            </div>
-
-            <div class="translation-area">
-                <div class="input-section">
-                    <div class="section-label">
-                        Source Text
-                        {% if detected_language %}
-                        <span class="language-badge" id="detectedLangBadge">{{ detected_language }}</span>
-                        {% endif %}
-                    </div>
-                    <textarea 
-                        name="text" 
-                        id="sourceText" 
-                        placeholder="Enter text to translate..."
-                        required
-                    >{{ request.form.get('text', '') }}</textarea>
-                    <div class="char-count">
-                        <span id="charCount">0</span> characters
-                    </div>
-                </div>
-
-                <div class="output-section">
-                    <div class="section-label">
-                        Translation
-                    </div>
-                    <button type="button" class="copy-btn" id="copyBtn">📋 Copy</button>
-                    <div class="output-text {% if not translated_text %}empty{% endif %}" id="translatedText">
-                        {% if translated_text %}
-                        {{ translated_text }}
-                        {% else %}
-                        Translation will appear here...
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-
-            <div class="loading" id="loading">
-                <span class="spinner"></span> Translating...
-            </div>
-
-            <div class="action-buttons">
-                <button type="submit" class="btn-primary" id="translateBtn">
-                    ✨ Translate
-                </button>
-                <button type="button" class="btn-secondary" id="clearBtn">
-                    🗑️ Clear
-                </button>
-            </div>
-        </form>
-    </div>
-
-    <script>
-        const form = document.getElementById('translationForm');
-        const sourceText = document.getElementById('sourceText');
-        const translatedText = document.getElementById('translatedText');
-        const charCount = document.getElementById('charCount');
-        const loading = document.getElementById('loading');
-        const translateBtn = document.getElementById('translateBtn');
-        const clearBtn = document.getElementById('clearBtn');
-        const copyBtn = document.getElementById('copyBtn');
-
-        // Update character count
-        sourceText.addEventListener('input', function() {
-            charCount.textContent = this.value.length;
-        });
-
-        // Initialize character count on page load
-        charCount.textContent = sourceText.value.length;
-
-        // Clear button
-        clearBtn.addEventListener('click', function() {
-            sourceText.value = '';
-            translatedText.textContent = 'Translation will appear here...';
-            translatedText.classList.add('empty');
-            charCount.textContent = '0';
-            
-            // Hide language badge if it exists
-            const badge = document.getElementById('detectedLangBadge');
-            if (badge) {
-                badge.remove();
-            }
-        });
-
-        // Copy button
-        copyBtn.addEventListener('click', function() {
-            const text = translatedText.textContent;
-            if (text && !translatedText.classList.contains('empty')) {
-                navigator.clipboard.writeText(text).then(() => {
-                    const originalText = copyBtn.textContent;
-                    copyBtn.textContent = '✓ Copied!';
-                    setTimeout(() => {
-                        copyBtn.textContent = originalText;
-                    }, 2000);
-                }).catch(err => {
-                    console.error('Failed to copy text: ', err);
-                });
-            }
-        });
-
-        // Form submission with loading state
-        form.addEventListener('submit', function() {
-            loading.classList.add('active');
-            translateBtn.disabled = true;
-        });
-    </script>
-</body>
-</html> -->
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Language Translator & Detector</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Language Translator</title>
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 900px;
-            width: 100%;
-            padding: 40px;
-            animation: fadeIn 0.5s ease;
-        }
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+/* Animated background particles */
+.bg-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.3;
+}
 
-        .header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
+.particle {
+    position: absolute;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.8), transparent);
+    border-radius: 50%;
+    animation: float 20s infinite;
+}
 
-        .header h1 {
-            color: #667eea;
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
+.particle:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-delay: 0s; }
+.particle:nth-child(2) { width: 60px; height: 60px; left: 70%; animation-delay: 2s; }
+.particle:nth-child(3) { width: 100px; height: 100px; left: 40%; animation-delay: 4s; }
+.particle:nth-child(4) { width: 50px; height: 50px; left: 80%; animation-delay: 6s; }
 
-        .header p {
-            color: #666;
-            font-size: 1.1em;
-        }
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+    50% { transform: translateY(-100px) rotate(180deg); opacity: 0.6; }
+}
 
-        .translation-form {
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
+/* Header */
+header {
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem 0;
+    animation: slideDown 0.8s ease;
+}
 
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
 
-        label {
-            font-weight: 600;
-            color: #333;
-            font-size: 1.05em;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        .required {
-            color: #f44336;
-        }
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+}
 
-        .input-wrapper {
-            position: relative;
-        }
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    animation: pulse 2s infinite;
+}
 
-        textarea {
-            width: 100%;
-            padding: 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 12px;
-            font-size: 1em;
-            font-family: inherit;
-            resize: vertical;
-            min-height: 120px;
-            transition: all 0.3s ease;
-        }
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
 
-        textarea:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
 
-        textarea::placeholder {
-            color: #999;
-        }
+.nav-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    position: relative;
+}
 
-        select {
-            width: 100%;
-            padding: 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 12px;
-            font-size: 1em;
-            font-family: inherit;
-            background: white;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23667eea' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 15px center;
-            padding-right: 45px;
-        }
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    transition: width 0.3s;
+}
 
-        select:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
+.nav-links a:hover {
+    color: #fff;
+}
 
-        select:disabled {
-            background-color: #f5f5f5;
-            cursor: not-allowed;
-            opacity: 0.6;
-        }
+.nav-links a:hover::after {
+    width: 100%;
+}
 
-        .btn-translate {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            padding: 18px 40px;
-            border-radius: 12px;
-            font-size: 1.1em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-        }
+/* Main container */
+.main-wrapper {
+    position: relative;
+    z-index: 1;
+    padding: 3rem 2rem;
+}
 
-        .btn-translate:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-        }
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 24px;
+    padding: 3rem;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    animation: fadeInUp 0.8s ease;
+}
 
-        .btn-translate:active:not(:disabled) {
-            transform: translateY(0);
-        }
+@keyframes fadeInUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
 
-        .btn-translate:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
+h1 {
+    text-align: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    font-size: 2.5rem;
+    font-weight: 800;
+}
 
-        .results-section {
-            margin-top: 30px;
-            padding: 25px;
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            border-radius: 12px;
-            border-left: 4px solid #667eea;
-            animation: slideIn 0.4s ease;
-        }
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+}
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateX(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    background: #f5f7fa;
+    padding: 0.5rem;
+    border-radius: 16px;
+}
 
-        .result-item {
-            margin-bottom: 20px;
-        }
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: #666;
+    border-radius: 12px;
+    transition: all 0.3s;
+    position: relative;
+}
 
-        .result-item:last-child {
-            margin-bottom: 0;
-        }
+.tab:hover {
+    color: #667eea;
+    transform: translateY(-2px);
+}
 
-        .result-label {
-            font-weight: 600;
-            color: #667eea;
-            margin-bottom: 8px;
-            font-size: 0.95em;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+.tab.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
 
-        .result-text {
-            color: #333;
-            font-size: 1.1em;
-            line-height: 1.6;
-            padding: 15px;
-            background: white;
-            border-radius: 8px;
-            word-wrap: break-word;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        }
+.section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
 
-        .detected-lang {
-            display: inline-block;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 20px;
-            font-size: 1em;
-            font-weight: 600;
-            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-        }
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
 
-        .char-count {
-            text-align: right;
-            font-size: 0.85em;
-            color: #999;
-            margin-top: 5px;
-        }
+.section.active {
+    display: block;
+}
 
-        .char-count.warning {
-            color: #ff9800;
-            font-weight: 600;
-        }
+/* Form elements */
+label {
+    font-weight: 600;
+    margin-top: 1.5rem;
+    display: block;
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
 
-        .char-count.danger {
-            color: #f44336;
-            font-weight: 600;
-        }
+textarea, select, input[type=file] {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    border-radius: 12px;
+    border: 2px solid #e1e8ed;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: #fff;
+}
 
-        .loading {
-            display: none;
-            text-align: center;
-            color: #667eea;
-            font-weight: 500;
-            padding: 20px;
-        }
+textarea:focus, select:focus, input[type=file]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
 
-        .loading.active {
-            display: block;
-        }
+textarea {
+    resize: vertical;
+    font-family: inherit;
+}
 
-        .spinner {
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #667eea;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 15px;
-        }
+button {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    width: 100%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
 
-        .info-text {
-            font-size: 0.9em;
-            color: #666;
-            margin-top: 5px;
-            font-style: italic;
-        }
+button:hover::before {
+    width: 300px;
+    height: 300px;
+}
 
-        @media (max-width: 768px) {
-            .container {
-                padding: 25px;
-            }
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+}
 
-            .header h1 {
-                font-size: 2em;
-            }
+button:active {
+    transform: translateY(0);
+}
 
-            .header p {
-                font-size: 1em;
-            }
+button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
 
-            .btn-translate {
-                padding: 15px 30px;
-                font-size: 1em;
-            }
-        }
+/* Loading spinner */
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+}
 
-        .fade-out {
-            animation: fadeOut 0.3s ease;
-        }
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
 
-        @keyframes fadeOut {
-            from {
-                opacity: 1;
-            }
-            to {
-                opacity: 0;
-            }
-        }
-    </style>
+/* Result box */
+.result-box {
+    margin-top: 1.5rem;
+    background: linear-gradient(135deg, #f5f7fa, #e8ebf0);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.badge {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    display: inline-block;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    animation: bounceIn 0.5s ease;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.loader {
+    display: none;
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #667eea;
+    font-weight: 600;
+}
+
+.loader::after {
+    content: '...';
+    animation: dots 1.5s infinite;
+}
+
+@keyframes dots {
+    0%, 20% { content: '.'; }
+    40% { content: '..'; }
+    60%, 100% { content: '...'; }
+}
+
+/* Info section */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.info-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.info-card h3 {
+    color: #667eea;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.info-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.info-card li {
+    padding: 0.5rem 0;
+    color: #555;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.info-card li:last-child {
+    border-bottom: none;
+}
+
+#downloadLink {
+    display: inline-block;
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+#downloadLink:hover {
+    background: #667eea;
+    color: white;
+    transform: translateX(5px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .nav-links {
+        gap: 1rem;
+    }
+    
+    .container {
+        padding: 2rem 1.5rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .tabs {
+        flex-direction: column;
+    }
+}
+</style>
 </head>
+
 <body>
+<!-- Animated background -->
+<div class="bg-animation">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+</div>
+
+<!-- Header -->
+<header>
+    <div class="header-content">
+        <div class="logo">
+            <div class="logo-icon">🌐</div>
+            <span>TranslateAI</span>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#api">API</a></li>
+                <li><a href="#docs">Docs</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Main Content -->
+<div class="main-wrapper">
     <div class="container">
-        <div class="header">
-            <h1>🌐 Language Translator</h1>
-            <p>Detect languages and translate text with AI precision</p>
+        <h1>AI Language Translator</h1>
+        <p class="subtitle">Powered by Advanced Machine Learning & NLP</p>
+
+        <div class="tabs">
+            <div class="tab active" onclick="openTab(0)">📝 Text Translation</div>
+            <div class="tab" onclick="openTab(1)">📄 PDF Translation</div>
+            <div class="tab" onclick="openTab(2)">ℹ️ Information</div>
         </div>
 
-        <form method="POST" class="translation-form" id="translationForm">
-            <div class="form-group">
-                <label for="action">
-                    Select Action <span class="required">*</span>
-                </label>
-                <select id="action" name="action" required>
-                    <option value="">-- Choose what to do --</option>
-                    <option value="detect" {% if request.form.get('action') == 'detect' %}selected{% endif %}>
-                        🔍 Language Detection Only
-                    </option>
-                    <option value="translate" {% if request.form.get('action') == 'translate' %}selected{% endif %}>
-                        🌍 Detect & Translate
-                    </option>
+        <!-- TEXT SECTION -->
+        <div class="section active">
+            <form method="POST" id="textForm">
+                <label>Select Action</label>
+                <select name="action" id="actionSelect">
+                    <option value="detect">Detect Language</option>
+                    <option value="translate">Detect & Translate</option>
                 </select>
-                <p class="info-text">Choose whether to only detect the language or also translate it</p>
-            </div>
 
-            <div class="form-group">
-                <label for="text">
-                    Enter Text <span class="required">*</span>
-                </label>
-                <div class="input-wrapper">
-                    <textarea 
-                        id="text" 
-                        name="text" 
-                        placeholder="Type or paste your text here..."
-                        maxlength="500"
-                        required
-                    >{{ request.form.get('text', '') }}</textarea>
-                    <div class="char-count" id="charCountWrapper">
-                        <span id="charCount">0</span>/500 characters
-                    </div>
-                </div>
-            </div>
+                <label>Enter Text</label>
+                <textarea name="text" rows="6" placeholder="Type or paste your text here..."></textarea>
 
-            <div class="form-group" id="modelGroup" style="display: none;">
-                <label for="model_name">
-                    Select Target Language <span class="required">*</span>
-                </label>
-                <select id="model_name" name="model_name">
-                    <option value="Helsinki-NLP/opus-mt-en-fr" {% if request.form.get('model_name') == 'Helsinki-NLP/opus-mt-en-fr' %}selected{% endif %}>
-                        🇫🇷 French
-                    </option>
-                    <option value="Helsinki-NLP/opus-mt-en-hi" {% if request.form.get('model_name') == 'Helsinki-NLP/opus-mt-en-hi' %}selected{% endif %}>
-                        🇮🇳 Hindi
-                    </option>
-                    <option value="Helsinki-NLP/opus-mt-en-de" {% if request.form.get('model_name') == 'Helsinki-NLP/opus-mt-en-de' %}selected{% endif %}>
-                        🇩🇪 German
-                    </option>
-                    <option value="Helsinki-NLP/opus-mt-en-es" {% if request.form.get('model_name') == 'Helsinki-NLP/opus-mt-en-es' %}selected{% endif %}>
-                        🇪🇸 Spanish
-                    </option>
+                <label id="modelLabel" style="display:none;">Target Language</label>
+                <select name="model_name" id="modelSelect" style="display:none;">
+                    <option value="Helsinki-NLP/opus-mt-en-hi">🇮🇳 Hindi</option>
+                    <option value="Helsinki-NLP/opus-mt-en-fr">🇫🇷 French</option>
+                    <option value="Helsinki-NLP/opus-mt-en-de">🇩🇪 German</option>
+                    <option value="Helsinki-NLP/opus-mt-en-es">🇪🇸 Spanish</option>
                 </select>
-                <p class="info-text">Text will be translated from English to your selected language</p>
-            </div>
 
-            <button type="submit" class="btn-translate" id="submitBtn" disabled>
-                Process
-            </button>
-        </form>
+                <button type="submit" id="textSubmitBtn">✨ Process</button>
+            </form>
 
-        <div class="loading" id="loading">
-            <div class="spinner"></div>
-            <p id="loadingText">Processing your text...</p>
-        </div>
-
-        {% if detected_language or translated_text %}
-        <div class="results-section">
             {% if detected_language %}
-            <div class="result-item">
-                <div class="result-label">✓ Detected Language</div>
-                <div>
-                    <span class="detected-lang">{{ detected_language }}</span>
-                </div>
+            <div class="result-box">
+                <strong>🔍 Detected Language:</strong>
+                <span class="badge">{{ detected_language }}</span>
             </div>
             {% endif %}
 
             {% if translated_text %}
-            <div class="result-item">
-                <div class="result-label">✓ Translation Result</div>
-                <div class="result-text">{{ translated_text }}</div>
+            <div class="result-box">
+                <strong>✅ Translated Text:</strong>
+                <p style="margin-top: 0.5rem; color: #333; line-height: 1.6;">{{ translated_text }}</p>
             </div>
             {% endif %}
         </div>
-        {% endif %}
+
+        <!-- PDF SECTION -->
+        <div class="section">
+            <form id="pdfForm">
+                <label>📎 Select PDF File</label>
+                <input type="file" name="file" accept=".pdf" required>
+
+                <label>🌍 Target Language</label>
+                <select name="targetLanguage">
+                    <option value="hi">🇮🇳 Hindi</option>
+                    <option value="fr">🇫🇷 French</option>
+                    <option value="de">🇩🇪 German</option>
+                    <option value="es">🇪🇸 Spanish</option>
+                    <option value="ar">🇦🇪 Arabic</option>
+                </select>
+
+                <button type="submit" id="pdfSubmitBtn">🚀 Translate PDF</button>
+            </form>
+
+            <div class="loader" id="pdfLoader">⏳ Translating PDF</div>
+
+            <div class="result-box" id="pdfResult" style="display:none;">
+                <a id="downloadLink" target="_blank">📥 Download Translated PDF</a>
+            </div>
+        </div>
+
+        <!-- INFO SECTION -->
+        <div class="section">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🎯 Features</h3>
+                    <ul>
+                        <li>✔ AI Language Detection</li>
+                        <li>✔ Real-time Translation</li>
+                        <li>✔ PDF Document Support</li>
+                        <li>✔ Multiple Languages</li>
+                        <li>✔ HuggingFace Models</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🔌 API Endpoints</h3>
+                    <ul>
+                        <li>/api/text/translate</li>
+                        <li>/api/pdf/translate</li>
+                        <li>/api/detect</li>
+                        <li>/download/&lt;file_id&gt;</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>⚙️ Tech Stack</h3>
+                    <ul>
+                        <li>Flask Framework</li>
+                        <li>Machine Learning</li>
+                        <li>Natural Language Processing</li>
+                        <li>HuggingFace Transformers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </div>
+</div>
 
-    <script>
-        const textarea = document.getElementById('text');
-        const charCount = document.getElementById('charCount');
-        const charCountWrapper = document.getElementById('charCountWrapper');
-        const form = document.getElementById('translationForm');
-        const loading = document.getElementById('loading');
-        const loadingText = document.getElementById('loadingText');
-        const actionSelect = document.getElementById('action');
-        const modelGroup = document.getElementById('modelGroup');
-        const submitBtn = document.getElementById('submitBtn');
+<script>
+function openTab(index){
+    document.querySelectorAll('.tab').forEach((t,i)=>{
+        t.classList.toggle('active', i===index);
+    });
+    document.querySelectorAll('.section').forEach((s,i)=>{
+        s.classList.toggle('active', i===index);
+    });
+}
 
-        // Handle action selection
-        actionSelect.addEventListener('change', function() {
-            const action = this.value;
-            
-            if (action === 'translate') {
-                modelGroup.style.display = 'flex';
-                submitBtn.textContent = '🌍 Translate Now';
-                submitBtn.disabled = false;
-                loadingText.textContent = 'Translating your text...';
-            } else if (action === 'detect') {
-                modelGroup.style.display = 'none';
-                submitBtn.textContent = '🔍 Detect Language';
-                submitBtn.disabled = false;
-                loadingText.textContent = 'Detecting language...';
-            } else {
-                modelGroup.style.display = 'none';
-                submitBtn.textContent = 'Process';
-                submitBtn.disabled = true;
-            }
+const actionSelect = document.getElementById('actionSelect');
+const modelSelect = document.getElementById('modelSelect');
+const modelLabel = document.getElementById('modelLabel');
+
+actionSelect.addEventListener('change',()=>{
+    const show = actionSelect.value === 'translate';
+    modelSelect.style.display = show ? 'block' : 'none';
+    modelLabel.style.display = show ? 'block' : 'none';
+});
+
+// Text Form Submit with Loading
+document.getElementById('textForm').addEventListener('submit', function(e) {
+    const btn = document.getElementById('textSubmitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Processing...';
+});
+
+// PDF Upload
+document.getElementById('pdfForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const btn = document.getElementById('pdfSubmitBtn');
+    
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Translating...';
+    document.getElementById('pdfLoader').style.display = 'block';
+
+    try {
+        const res = await fetch('/api/pdf/translate',{
+            method:'POST',
+            body:formData
         });
 
-        // Character counter with color coding
-        textarea.addEventListener('input', function() {
-            const count = this.value.length;
-            charCount.textContent = count;
-            
-            // Remove all classes
-            charCountWrapper.classList.remove('warning', 'danger');
-            
-            // Add appropriate class based on count
-            if (count >= 475) {
-                charCountWrapper.classList.add('danger');
-            } else if (count >= 400) {
-                charCountWrapper.classList.add('warning');
-            }
-        });
+        const data = await res.json();
+        document.getElementById('pdfLoader').style.display = 'none';
+        btn.disabled = false;
+        btn.innerHTML = '🚀 Translate PDF';
 
-        // Initialize character count on page load
-        const initialCount = textarea.value.length;
-        charCount.textContent = initialCount;
-        if (initialCount >= 475) {
-            charCountWrapper.classList.add('danger');
-        } else if (initialCount >= 400) {
-            charCountWrapper.classList.add('warning');
+        if(data.downloadUrl){
+            document.getElementById('pdfResult').style.display = 'block';
+            document.getElementById('downloadLink').href = data.downloadUrl;
+        } else {
+            alert(data.error || 'PDF translation failed');
         }
+    } catch(err) {
+        document.getElementById('pdfLoader').style.display = 'none';
+        btn.disabled = false;
+        btn.innerHTML = '🚀 Translate PDF';
+        alert('An error occurred during translation');
+    }
+});
+</script>
 
-        // Show model group if translate was previously selected
-        if (actionSelect.value === 'translate') {
-            modelGroup.style.display = 'flex';
-            submitBtn.textContent = '🌍 Translate Now';
-            submitBtn.disabled = false;
-        } else if (actionSelect.value === 'detect') {
-            submitBtn.textContent = '🔍 Detect Language';
-            submitBtn.disabled = false;
-        }
-
-        // Show loading on submit
-        form.addEventListener('submit', function(e) {
-            if (textarea.value.trim() && actionSelect.value) {
-                loading.classList.add('active');
-                submitBtn.disabled = true;
-            }
-        });
-
-        // Add smooth scroll to results if they exist
-        window.addEventListener('load', function() {
-            const resultsSection = document.querySelector('.results-section');
-            if (resultsSection) {
-                setTimeout(() => {
-                    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                }, 300);
-            }
-        });
-    </script>
 </body>
 </html>
