@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -456,15 +456,15 @@ button:disabled {
 
 <body>
 <!-- Animated background -->
-<div class="bg-animation">
+<!-- <div class="bg-animation">
     <div class="particle"></div>
     <div class="particle"></div>
     <div class="particle"></div>
     <div class="particle"></div>
-</div>
+</div> -->
 
 <!-- Header -->
-<header>
+<!-- <header>
     <div class="header-content">
         <div class="logo">
             <div class="logo-icon">🌐</div>
@@ -479,10 +479,10 @@ button:disabled {
             </ul>
         </nav>
     </div>
-</header>
+</header> -->
 
 <!-- Main Content -->
-<div class="main-wrapper">
+<!-- <div class="main-wrapper">
     <div class="container">
         <h1>AI Language Translator</h1>
         <p class="subtitle">Powered by Advanced Machine Learning & NLP</p>
@@ -494,7 +494,7 @@ button:disabled {
         </div>
 
         <!-- TEXT SECTION -->
-        <div class="section active">
+        <!-- <div class="section active">
             <form method="POST" id="textForm">
                 <label>Select Action</label>
                 <select name="action" id="actionSelect">
@@ -529,10 +529,10 @@ button:disabled {
                 <p style="margin-top: 0.5rem; color: #333; line-height: 1.6;">{{ translated_text }}</p>
             </div>
             {% endif %}
-        </div>
+        </div> -->
 
         <!-- PDF SECTION -->
-        <div class="section">
+        <!-- <div class="section">
             <form id="pdfForm">
                 <label>📎 Select PDF File</label>
                 <input type="file" name="file" accept=".pdf" required>
@@ -554,10 +554,10 @@ button:disabled {
             <div class="result-box" id="pdfResult" style="display:none;">
                 <a id="downloadLink" target="_blank">📥 Download Translated PDF</a>
             </div>
-        </div>
+        </div> -->
 
         <!-- INFO SECTION -->
-        <div class="section">
+        <!-- <div class="section">
             <div class="info-grid">
                 <div class="info-card">
                     <h3>🎯 Features</h3>
@@ -591,71 +591,492 @@ button:disabled {
                 </div>
             </div>
         </div>
+    </div> -->
+</div> 
+
+<script>
+// function openTab(index){
+//     document.querySelectorAll('.tab').forEach((t,i)=>{
+//         t.classList.toggle('active', i===index);
+//     });
+//     document.querySelectorAll('.section').forEach((s,i)=>{
+//         s.classList.toggle('active', i===index);
+//     });
+// }
+
+// const actionSelect = document.getElementById('actionSelect');
+// const modelSelect = document.getElementById('modelSelect');
+// const modelLabel = document.getElementById('modelLabel');
+
+// actionSelect.addEventListener('change',()=>{
+//     const show = actionSelect.value === 'translate';
+//     modelSelect.style.display = show ? 'block' : 'none';
+//     modelLabel.style.display = show ? 'block' : 'none';
+// });
+
+// // Text Form Submit with Loading
+// document.getElementById('textForm').addEventListener('submit', function(e) {
+//     const btn = document.getElementById('textSubmitBtn');
+//     btn.disabled = true;
+//     btn.innerHTML = '<span class="spinner"></span>Processing...';
+// });
+
+// // PDF Upload
+// document.getElementById('pdfForm').addEventListener('submit', async (e)=>{
+//     e.preventDefault();
+//     const formData = new FormData(e.target);
+//     const btn = document.getElementById('pdfSubmitBtn');
+    
+//     btn.disabled = true;
+//     btn.innerHTML = '<span class="spinner"></span>Translating...';
+//     document.getElementById('pdfLoader').style.display = 'block';
+
+//     try {
+//         const res = await fetch('/api/pdf/translate',{
+//             method:'POST',
+//             body:formData
+//         });
+
+//         const data = await res.json();
+//         document.getElementById('pdfLoader').style.display = 'none';
+//         btn.disabled = false;
+//         btn.innerHTML = '🚀 Translate PDF';
+
+//         if(data.downloadUrl){
+//             document.getElementById('pdfResult').style.display = 'block';
+//             document.getElementById('downloadLink').href = data.downloadUrl;
+//         } else {
+//             alert(data.error || 'PDF translation failed');
+//         }
+//     } catch(err) {
+//         document.getElementById('pdfLoader').style.display = 'none';
+//         btn.disabled = false;
+//         btn.innerHTML = '🚀 Translate PDF';
+//         alert('An error occurred during translation');
+//     }
+// });
+</script>
+<!-- 
+// </body>
+</html> --> 
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>LinguistAI | Professional Translation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #1e293b, #4f46e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* --- MAIN INTERFACE --- */
+        .main-container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .mode-switcher {
+            display: flex;
+            background: #e2e8f0;
+            padding: 4px;
+            border-radius: 10px;
+            width: fit-content;
+            margin: 0 auto 2rem;
+        }
+
+        .mode-btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* --- TRANSLATION GRID (TEXT) --- */
+        .translation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .input-panel, .output-panel {
+            background: white;
+            padding: 1.5rem;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .panel-header span {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        textarea {
+            width: 100%;
+            flex-grow: 1;
+            border: none;
+            resize: none;
+            font-family: inherit;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .output-text {
+            font-size: 1.1rem;
+            white-space: pre-wrap;
+        }
+
+        /* --- PDF SECTION --- */
+        .pdf-section {
+            display: none;
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 2px dashed var(--border);
+            transition: border-color 0.3s;
+        }
+
+        .pdf-section:hover { border-color: var(--primary); }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .custom-file-upload {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-block;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* --- CONTROLS --- */
+        .controls {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        select {
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: white;
+            font-weight: 500;
+            outline: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover { background: var(--primary-hover); }
+
+        .loader {
+            display: none;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .translation-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#" class="logo"><span>🌐</span> LinguistAI</a>
+    <div class="nav-links">
+        <a href="#">Products</a>
+        <a href="#">Enterprise</a>
+        <a href="#">API</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Translate with Intelligence</h1>
+    <p>Professional grade language detection and translation powered by state-of-the-art NLP models.</p>
+</div>
+
+<div class="main-container">
+    <div class="mode-switcher">
+        <button class="mode-btn active" onclick="switchMode('text')">Text Translation</button>
+        <button class="mode-btn" onclick="switchMode('pdf')">Document (PDF)</button>
+    </div>
+
+    <div id="textUI">
+        <form method="POST" id="textForm">
+            <div class="translation-grid">
+                <div class="input-panel">
+                    <div class="panel-header">
+                        <span>Source Language</span>
+                        <select name="action" id="actionSelect" style="border:none; color: var(--primary); font-weight: 700;">
+                            <option value="detect">Auto-Detect</option>
+                            <option value="translate">Translate</option>
+                        </select>
+                    </div>
+                    <textarea name="text" placeholder="Type to translate..." required>{{ text if text }}</textarea>
+                </div>
+                
+                <div class="output-panel">
+                    <div class="panel-header">
+                        <span>Translation</span>
+                        <select name="model_name" id="modelSelect">
+                            <option value="Helsinki-NLP/opus-mt-en-hi">🇮🇳 Hindi</option>
+                            <option value="Helsinki-NLP/opus-mt-en-fr">🇫🇷 French</option>
+                            <option value="Helsinki-NLP/opus-mt-en-de">🇩🇪 German</option>
+                            <option value="Helsinki-NLP/opus-mt-en-es">🇪🇸 Spanish</option>
+                        </select>
+                    </div>
+                    <div class="output-text">
+                        {% if translated_text %}
+                            {{ translated_text }}
+                        {% else %}
+                            <span style="color: var(--text-muted)">Translation will appear here...</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button type="submit" class="btn-primary">Process Now</button>
+            </div>
+        </form>
+
+        {% if detected_language %}
+        <div style="text-align: center; margin-top: 1rem;">
+            <span style="font-size: 0.8rem; background: #e0e7ff; color: #4338ca; padding: 4px 12px; border-radius: 20px; font-weight: 600;">
+                Detected: {{ detected_language }}
+            </span>
+        </div>
+        {% endif %}
+    </div>
+
+    <div id="pdfUI" class="pdf-section">
+        <form id="pdfForm">
+            <span class="upload-icon">📄</span>
+            <h3>Upload your PDF</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">We'll translate the content while preserving structure.</p>
+            
+            <input type="file" name="file" id="fileInput" accept=".pdf" style="display:none">
+            <label for="fileInput" class="custom-file-upload">Choose File</label>
+            <p id="fileNameDisplay" style="margin-top: 0.5rem; font-size: 0.8rem; font-weight: 600;"></p>
+
+            <div style="margin-top: 2rem;">
+                <label style="font-size: 0.9rem; font-weight: 600; display: block; margin-bottom: 0.5rem;">Target Language</label>
+                <select name="targetLanguage" style="width: 200px;">
+                    <option value="hi">Hindi</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="es">Spanish</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary" style="margin-top: 2rem;">🚀 Start PDF Translation</button>
+        </form>
+
+        <div class="loader" id="pdfLoader">⚙️ Processing document... please wait.</div>
+        <div id="pdfResult" style="display:none; margin-top: 2rem;">
+            <a id="downloadLink" href="#" style="color: var(--primary); font-weight: 700; text-decoration: none; border: 1px solid var(--primary); padding: 10px 20px; border-radius: 8px;">📥 Download Result</a>
+        </div>
     </div>
 </div>
 
 <script>
-function openTab(index){
-    document.querySelectorAll('.tab').forEach((t,i)=>{
-        t.classList.toggle('active', i===index);
-    });
-    document.querySelectorAll('.section').forEach((s,i)=>{
-        s.classList.toggle('active', i===index);
-    });
-}
+    function switchMode(mode) {
+        const textUI = document.getElementById('textUI');
+        const pdfUI = document.getElementById('pdfUI');
+        const btns = document.querySelectorAll('.mode-btn');
 
-const actionSelect = document.getElementById('actionSelect');
-const modelSelect = document.getElementById('modelSelect');
-const modelLabel = document.getElementById('modelLabel');
-
-actionSelect.addEventListener('change',()=>{
-    const show = actionSelect.value === 'translate';
-    modelSelect.style.display = show ? 'block' : 'none';
-    modelLabel.style.display = show ? 'block' : 'none';
-});
-
-// Text Form Submit with Loading
-document.getElementById('textForm').addEventListener('submit', function(e) {
-    const btn = document.getElementById('textSubmitBtn');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span>Processing...';
-});
-
-// PDF Upload
-document.getElementById('pdfForm').addEventListener('submit', async (e)=>{
-    e.preventDefault();
-    const formData = new FormData(e.target);
-    const btn = document.getElementById('pdfSubmitBtn');
-    
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span>Translating...';
-    document.getElementById('pdfLoader').style.display = 'block';
-
-    try {
-        const res = await fetch('/api/pdf/translate',{
-            method:'POST',
-            body:formData
-        });
-
-        const data = await res.json();
-        document.getElementById('pdfLoader').style.display = 'none';
-        btn.disabled = false;
-        btn.innerHTML = '🚀 Translate PDF';
-
-        if(data.downloadUrl){
-            document.getElementById('pdfResult').style.display = 'block';
-            document.getElementById('downloadLink').href = data.downloadUrl;
+        if(mode === 'text') {
+            textUI.style.display = 'block';
+            pdfUI.style.display = 'none';
+            btns[0].classList.add('active');
+            btns[1].classList.remove('active');
         } else {
-            alert(data.error || 'PDF translation failed');
+            textUI.style.display = 'none';
+            pdfUI.style.display = 'block';
+            btns[1].classList.add('active');
+            btns[0].classList.remove('active');
         }
-    } catch(err) {
-        document.getElementById('pdfLoader').style.display = 'none';
-        btn.disabled = false;
-        btn.innerHTML = '🚀 Translate PDF';
-        alert('An error occurred during translation');
     }
-});
+
+    // Show filename when selected
+    document.getElementById('fileInput').addEventListener('change', function(e) {
+        const name = e.target.files[0]?.name || "No file chosen";
+        document.getElementById('fileNameDisplay').textContent = "Selected: " + name;
+    });
+
+    // PDF Ajax
+    document.getElementById('pdfForm').addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const loader = document.getElementById('pdfLoader');
+        const result = document.getElementById('pdfResult');
+        
+        loader.style.display = 'block';
+        result.style.display = 'none';
+
+        try {
+            const res = await fetch('/api/pdf/translate', { method:'POST', body:formData });
+            const data = await res.json();
+            loader.style.display = 'none';
+
+            if(data.downloadUrl){
+                result.style.display = 'block';
+                document.getElementById('downloadLink').href = data.downloadUrl;
+            } else {
+                alert(data.error || 'Failed to process PDF');
+            }
+        } catch(err) {
+            loader.style.display = 'none';
+            alert('Server error occurred');
+        }
+    });
 </script>
 
 </body>
 </html>
+

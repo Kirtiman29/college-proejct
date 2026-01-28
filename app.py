@@ -391,6 +391,44 @@ def translate_pdf():
             os.remove(output_path)
         return jsonify({"error": str(e)}), 500
 
+
+# @app.route("/api/pdf/translate", methods=["POST"])
+# def translate_pdf():
+#     try:
+#         if "file" not in request.files:
+#             return jsonify({"error": "No file provided"}), 400
+
+#         file = request.files["file"]
+#         target_language = request.form.get("targetLanguage")
+
+#         print("📄 File received:", file.filename)
+#         print("🌍 Target language:", target_language)
+
+#         file_id = str(uuid.uuid4())
+#         input_path = os.path.join(UPLOAD_FOLDER, f"{file_id}_input.pdf")
+#         output_path = os.path.join(OUTPUT_FOLDER, f"{file_id}_output.pdf")
+
+#         file.save(input_path)
+#         print("✅ PDF saved:", input_path)
+
+#         pdf_data = get_pdf_blocks(input_path)
+#         print("✅ PDF blocks extracted")
+
+#         create_translated_pdf(pdf_data, target_language, output_path)
+#         print("✅ Translated PDF created")
+
+#         return jsonify({
+#             "success": True,
+#             "fileId": file_id,
+#             "downloadUrl": f"/download/{file_id}"
+#         }), 200
+
+#     except Exception as e:
+#         import traceback
+#         traceback.print_exc()   # 🔥 THIS LINE
+#         return jsonify({"error": str(e)}), 500
+
+
 # ------------------ DOWNLOAD ------------------
 @app.route("/download/<file_id>")
 def download(file_id):
@@ -431,4 +469,6 @@ def file_too_large(e):
 # ------------------ RUN ------------------
 if __name__ == "__main__":
     print("🚀 Unified Translation Server Running...")
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    # app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True, use_reloader=False)
+

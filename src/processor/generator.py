@@ -59,3 +59,77 @@ def create_translated_pdf(original_data, target_lang, output_path):
         new_doc.close()
     else:
         new_doc.close()
+
+
+
+
+
+# import fitz
+# import os
+
+# BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+
+# FONT_MAP = {
+#     "hi": os.path.join(
+#         BASE_DIR,
+#         "fonts",
+#         "Noto_Sans_Devanagari",
+#         "static",
+#         "NotoSansDevanagari-VariableFont_wdth,wght.ttf", # Exact filename from your sidebar
+#     ),
+#     "ar": os.path.join(
+#         BASE_DIR,
+#         "fonts",
+#         "Noto_Sans_Arabic",
+#         "static",
+#         "NotoSansArabic-VariableFont_wdth,wght.ttf", # Exact filename from your sidebar
+#     ),
+# }
+
+# DEFAULT_FONT = FONT_MAP["ar"]
+
+
+# def create_translated_pdf(original_data, target_lang, output_path):
+#     from src.models.translator import translate_text
+
+#     new_doc = fitz.open()
+
+#     # ✅ ALWAYS VALID NOW
+#     font_path = FONT_MAP.get(target_lang, DEFAULT_FONT)
+
+#     if not os.path.exists(font_path):
+#         raise FileNotFoundError(f"Unicode font not found at: {font_path}")
+
+#     for page_data in original_data:
+#         new_page = new_doc.new_page(
+#             width=page_data["width"],
+#             height=page_data["height"]
+#         )
+
+#         for block in page_data.get("blocks", []):
+#             for line in block.get("lines", []):
+#                 for span in line.get("spans", []):
+#                     text = span["text"].strip()
+#                     if not text:
+#                         continue
+
+#                     translated = translate_text(text, target_lang)
+#                     rect = fitz.Rect(span["bbox"])
+
+#                     try:
+#                         new_page.insert_textbox(
+#                             rect,
+#                             translated,
+#                             fontsize=span["size"],
+#                             fontfile=font_path,   # 🔥 GUARANTEED VALID
+#                             align=0
+#                         )
+#                     except Exception as e:
+#                         print("Draw error:", e)
+
+#     if new_doc.page_count > 0:
+#         new_doc.subset_fonts()
+#         new_doc.save(output_path, garbage=4, deflate=True)
+#         new_doc.close()
+#     else:
+#         new_doc.close()
